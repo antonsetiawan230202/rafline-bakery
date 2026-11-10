@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X, MessageCircle } from "lucide-react";
-import { NAV_LINKS, waLink } from "@/lib/site";
+import { IMAGES, NAV_LINKS, waLink } from "@/lib/site";
+import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
@@ -22,9 +23,17 @@ export default function Navbar() {
       )}
     >
       <div className="mx-auto flex h-20 w-full max-w-[1280px] items-center justify-between px-5 md:px-8">
-        <a href="#top" className="group flex items-baseline gap-2">
-          <span className="font-display text-xl tracking-[0.28em] text-[#3E2723] md:text-2xl">RAFLINE</span>
-          <span className="text-[9px] font-medium uppercase tracking-[0.42em] text-[#9A6B2F] md:text-[10px]">Bakery</span>
+        <a href="#top" className="group flex items-center gap-3">
+          <Image
+            src={IMAGES.logo}
+            alt="Logo RAFLINE BAKERY"
+            className="h-11 w-11 rounded-full border border-[#EAD8C0] md:h-12 md:w-12"
+            fittingType="fill"
+          />
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-lg tracking-[0.24em] text-[#3E2723] md:text-xl">RAFLINE</span>
+            <span className="mt-1 text-[8px] font-medium uppercase tracking-[0.42em] text-[#9A6B2F] md:text-[9px]">Bakery</span>
+          </span>
         </a>
 
         <nav className="hidden items-center gap-9 md:flex">

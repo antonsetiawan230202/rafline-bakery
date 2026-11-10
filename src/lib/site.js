@@ -10,6 +10,7 @@ export const waLink = (message = "Halo RAFLINE BAKERY, saya ingin bertanya dan m
   `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const IMAGES = {
+  logo: "https://media.base44.com/images/public/6af31c32bc61160418bb31ad/934130c71_Logo_bulat.jpg",
   heroChoco: "https://media.base44.com/images/public/6af31c32bc61160418bb31ad/883bc26fd_generated_fc5fdbd0.png",
   heroBrownie: "https://media.base44.com/images/public/6af31c32bc61160418bb31ad/e35bebbd5_generated_590a2216.png",
   heroCheese: "https://media.base44.com/images/public/6af31c32bc61160418bb31ad/9f9869c3f_generated_7cd236bd.png",
