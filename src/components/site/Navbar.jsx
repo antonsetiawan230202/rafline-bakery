@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X, MessageCircle } from "lucide-react";
-import { NAV_LINKS, BRAND, waLink } from "@/lib/site";
+import { NAV_LINKS, waLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
