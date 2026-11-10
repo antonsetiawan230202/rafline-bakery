@@ -1,6 +1,6 @@
 export const BRAND = {
   name: "RAFLINE BAKERY",
-  tagline: "Kelezatan yang tinggal di ingatan.",
+  tagline: "",
   instagram: "https://www.instagram.com/raflinebakery/",
   tiktok: "https://www.tiktok.com/@raflinebakery",
   whatsappNumber: "6281517473724",
