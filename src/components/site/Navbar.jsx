@@ -84,7 +84,7 @@ export default function Navbar() {
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               Pesan via WhatsApp
             </a>
-            <p className="mt-4 text-[10px] uppercase tracking-[0.28em] text-[#3E2723]/60">{BRAND.tagline}</p>
+
           </nav>
         </div>
       )}
