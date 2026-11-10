@@ -71,7 +71,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-[#FDFBF7]/15 pt-6 text-[10.5px] uppercase tracking-[0.18em] text-[#FDFBF7]/40 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} RAFLINE BAKERY</p>
-          <p>{BRAND.tagline}</p>
+
         </div>
       </div>
     </footer>
