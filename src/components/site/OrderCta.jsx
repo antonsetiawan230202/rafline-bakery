@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { MessageCircle, ShoppingBag } from "lucide-react";
 import Reveal from "@/components/site/Reveal";
-import { BRAND, PRODUCTS, waLink } from "@/lib/site";
+import { PRODUCTS, waLink } from "@/lib/site";
 
 const TOPPINGS = {
   "crunchy-choco-roll": "Topping cokelat",
