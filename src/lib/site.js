@@ -1,6 +1,6 @@
 export const BRAND = {
   name: "RAFLINE BAKERY",
-  tagline: "",
+  tagline: "Little Bakes, Lovely Moments",
   instagram: "https://www.instagram.com/raflinebakery/",
   tiktok: "https://www.tiktok.com/@raflinebakery",
   whatsappNumber: "6281517473724",
@@ -83,7 +83,7 @@ export const UPCOMING = [
 ];
 
 export const NAV_LINKS = [
-  { label: "Home", href: "#top" },
+  { label: "Beranda", href: "#top" },
   { label: "Produk", href: "#produk" },
   { label: "Cara Pesan", href: "#pesan" },
 ];
