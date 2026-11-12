@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
-import { waLink } from "@/lib/site";
 
 export default function ProductCard({ product }) {
   return (
@@ -31,12 +30,10 @@ export default function ProductCard({ product }) {
         </ul>
 
         <a
-          href={waLink(`Halo RAFLINE BAKERY, saya ingin memesan ${product.name}.`)}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#pesan"
           className="mt-7 inline-flex items-center gap-2 border-t border-[#EAD8C0] pt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#3E2723] transition-colors hover:text-[#9A6B2F]"
         >
-          Pesan via WhatsApp
+          Pilih untuk dipesan
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
         </a>
       </div>
