@@ -26,7 +26,6 @@ export default function Values() {
         <div className="mb-10 text-center md:mb-12">
           <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#9A6B2F] md:text-[10px]">Our Philosophy</p>
           <h2 className="font-display mt-3 text-[clamp(1.8rem,1.3rem_+_2vw,2.6rem)] text-[#3E2723]">Little Bakes, Lovely Moments</h2>
-          <p className="mx-auto mt-3 max-w-[520px] text-[13px] leading-relaxed text-[#3E2723]/65">Makna di balik tagline RAFLINE BAKERY: kebahagiaan sederhana, perhatian dalam setiap sajian, dan momen indah bersama.</p>
         </div>
         <div className="grid gap-10 border-t border-[#EAD8C0] pt-12 md:grid-cols-3 md:gap-12 md:pt-14">
           {VALUES.map((item, index) => {
