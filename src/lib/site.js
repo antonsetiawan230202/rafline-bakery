@@ -83,8 +83,7 @@ export const UPCOMING = [
 ];
 
 export const NAV_LINKS = [
+  { label: "Home", href: "#top" },
   { label: "Produk", href: "#produk" },
-  { label: "Cerita", href: "#cerita" },
-  { label: "Cake & Bread", href: "#cake-bread" },
   { label: "Cara Pesan", href: "#pesan" },
 ];
