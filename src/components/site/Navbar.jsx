@@ -24,15 +24,17 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-20 w-full max-w-[1280px] items-center justify-between px-5 md:px-8">
         <a href="#top" className="group flex items-center gap-3 md:gap-4">
-          <Image
-            src={IMAGES.logo}
-            alt="Logo RAFLINE BAKERY"
-            className="h-14 w-14 object-contain mix-blend-multiply md:h-[4.5rem] md:w-[4.5rem]"
-            fittingType="fit"
-          />
-          <span className="flex flex-col leading-[0.88]">
-            <span className="font-display text-[1.65rem] italic font-semibold tracking-[-0.035em] text-[#3E2723] md:text-[2rem]">Rafline</span>
-            <span className="mt-1.5 font-display text-[0.78rem] italic tracking-[0.12em] text-[#9A6B2F] md:text-sm">Bakery</span>
+          <span className="block h-16 w-16 shrink-0 overflow-hidden rounded-full md:h-20 md:w-20">
+            <Image
+              src={IMAGES.logo}
+              alt="Logo RAFLINE BAKERY"
+              className="h-full w-full rounded-full object-cover"
+              fittingType="fill"
+            />
+          </span>
+          <span className="flex flex-col leading-[0.9]">
+            <span className="font-['Great_Vibes'] text-[2.35rem] text-[#3E2723] md:text-[2.85rem]">Rafline</span>
+            <span className="font-['Great_Vibes'] -mt-1 text-[1.45rem] text-[#9A6B2F] md:text-[1.7rem]">Bakery</span>
           </span>
         </a>
 
