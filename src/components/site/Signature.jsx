@@ -1,6 +1,6 @@
 import { Image } from "@/components/ui/image";
 import Reveal from "@/components/site/Reveal";
-import { IMAGES, BRAND } from "@/lib/site";
+import { IMAGES } from "@/lib/site";
 
 export default function Signature() {
   return (
@@ -21,21 +21,20 @@ export default function Signature() {
         <Reveal delay={120}>
           <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#9A6B2F] md:text-[10px]">The Heart of Rafline</p>
           <h2 className="font-display mt-4 text-[clamp(1.9rem,1.3rem_+_2.4vw,3rem)] leading-[1.1] text-[#3E2723]">
-            Little Bakes, Lovely Moments.
+            Dibuat dengan hati, dinikmati dengan bahagia.
           </h2>
           <div className="mt-6 h-px w-16 bg-[#C5A059]" aria-hidden="true" />
           <div className="mt-6 space-y-4 text-[14px] leading-[1.8] text-[#3E2723]/75">
             <p>
-              Bagi kami, kebahagiaan sering hadir dari hal-hal sederhana: sepotong kue yang dinikmati bersama,
-              teman minum teh di sore hari, atau kejutan kecil untuk seseorang tersayang.
+              RAFLINE BAKERY menghadirkan pilihan Roll Cake dan brownies untuk menemani momen sehari-hari maupun
+              perayaan kecil bersama orang-orang tersayang.
             </p>
             <p>
-              Itulah makna <strong>“Little Bakes, Lovely Moments”</strong>. Setiap produk RAFLINE BAKERY dibuat
-              dengan perhatian pada rasa, tekstur, dan detail, agar setiap sajian sederhana dapat menjadi momen
-              hangat yang berkesan.
+              Kami percaya sebuah sajian yang sederhana dapat terasa istimewa ketika dibuat dengan perhatian pada
+              rasa, tekstur, dan detail. Itulah karakter yang ingin kami hadirkan dalam setiap produk RAFLINE.
             </p>
             <p className="text-[#3E2723]/60 italic">
-              Kue kecil, perhatian tulus, dan momen indah yang ingin dibagikan.
+              Hangat, penuh perhatian, dan dekat dengan momen kebersamaan.
             </p>
           </div>
           <p className="font-display mt-8 text-lg tracking-[0.18em] text-[#3E2723]">RAFLINE BAKERY</p>
