@@ -29,7 +29,7 @@ export const PRODUCTS = [
     kicker: "Chocolate Favorite",
     description:
       "Roll cake lembut dengan isian cokelat crunchy. Tersedia dengan topping cokelat standar atau tanpa topping.",
-    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong", "Window box 22 × 11 × 8 cm"],
+    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong"],
     image: IMAGES.chocoRoll,
     imageAlt: "Crunchy Choco Roll dengan topping cokelat",
   },
@@ -39,7 +39,7 @@ export const PRODUCTS = [
     kicker: "Soft & Savory",
     description:
       "Roll cake dengan isian Hollmann Butter Cream Ready-to-Use rasa vanilla dan taburan keju parut. Tersedia dengan topping keju standar atau tanpa topping.",
-    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong", "Window box 22 × 11 × 8 cm"],
+    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong"],
     image: IMAGES.cheeseRoll,
     imageAlt: "Cheese Buttercream Roll dengan taburan keju parut",
   },
@@ -49,7 +49,7 @@ export const PRODUCTS = [
     kicker: "Chocolate & Cheese",
     description:
       "Roll cake dengan kombinasi isian cokelat dan keju, dilengkapi topping cokelat dan keju atau pilihan tanpa topping.",
-    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong", "Window box 22 × 11 × 8 cm"],
+    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong"],
     image: IMAGES.heroCheese,
     imageAlt: "Choco Cheese Roll dengan topping cokelat dan keju",
   },
@@ -59,7 +59,7 @@ export const PRODUCTS = [
     kicker: "Fudgy & Chocolatey",
     description:
       "Brownies cokelat chip dengan tekstur fudgy, dijual dalam bentuk utuh dan tidak dipotong.",
-    notes: ["10 × 20 cm · box 10 × 20 × 5 cm", "20 × 20 cm · box 20 × 20 × 5 cm", "Window box"],
+    notes: ["10 × 20 cm", "20 × 20 cm"],
     image: IMAGES.brownies,
     imageAlt: "Choco Chip Brownies utuh dengan chocolate chips",
   },
