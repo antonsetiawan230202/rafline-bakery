@@ -16,7 +16,7 @@ export default function Products() {
           </Reveal>
           <Reveal delay={120} className="max-w-[380px]">
             <p className="text-[13.5px] leading-relaxed text-[#3E2723]/70">
-              Tiga produk andalan, masing-masing dibuat dalam jumlah terbatas agar rasa dan teksturnya tetap terjaga.
+              Pilihan Roll Cake dan Choco Chip Brownies, dibuat dengan perhatian pada rasa, tekstur, dan detail.
             </p>
             <a
               href={waLink("Halo RAFLINE BAKERY, saya ingin bertanya ketersediaan produk hari ini.")}
