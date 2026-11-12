@@ -1,49 +1,166 @@
-import { MessageCircle } from "lucide-react";
+import { useMemo, useState } from "react";
+import { MessageCircle, ShoppingBag } from "lucide-react";
 import Reveal from "@/components/site/Reveal";
-import { BRAND, waLink } from "@/lib/site";
+import { BRAND, PRODUCTS, waLink } from "@/lib/site";
 
-const STEPS = [
-  { no: "01", title: "Chat kami", copy: "Klik tombol WhatsApp, sampaikan produk yang ingin dipesan." },
-  { no: "02", title: "Pilih & konfirmasi", copy: "Tentukan varian dan jumlah. Ketersediaan serta harga kami konfirmasi langsung." },
-  { no: "03", title: "Atur jadwal", copy: "Sepakati waktu pengambilan atau pengiriman sesuai kesepakatan." },
-];
+const TOPPINGS = {
+  "crunchy-choco-roll": "Topping cokelat",
+  "cheese-buttercream-roll": "Topping keju",
+  "choco-cheese-roll": "Topping cokelat + keju",
+};
+
+const fieldClass = "mt-2 w-full border border-[#EAD8C0] bg-white px-4 py-3 text-[13px] text-[#3E2723] outline-none transition focus:border-[#C5A059]";
+const labelClass = "text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B4A3F]";
 
 export default function OrderCta() {
+  const [productId, setProductId] = useState("");
+  const [size, setSize] = useState("");
+  const [topping, setTopping] = useState("");
+  const [quantity, setQuantity] = useState("1");
+  const [customerName, setCustomerName] = useState("");
+  const [notes, setNotes] = useState("");
+
+  const product = PRODUCTS.find((item) => item.id === productId);
+  const isRoll = productId.endsWith("-roll");
+  const toppingOptions = useMemo(() => product ? [
+    { value: "standard", label: TOPPINGS[productId] },
+    { value: "none", label: "Tanpa topping" },
+  ] : [], [product, productId]);
+
+  const ready = Boolean(product && size && topping && Number(quantity) > 0 && customerName.trim());
+  const message = [
+    "Halo RAFLINE BAKERY, saya ingin memesan:",
+    "",
+    `Nama: ${customerName.trim()}`,
+    `Produk: ${product?.name || "-"}`,
+    `${isRoll ? "Pilihan penyajian" : "Ukuran"}: ${size || "-"}`,
+    ...(isRoll ? [`Topping: ${topping === "none" ? "Tanpa topping" : TOPPINGS[productId]}`] : []),
+    `Jumlah: ${quantity}`,
+    ...(notes.trim() ? [`Catatan: ${notes.trim()}`] : []),
+    "",
+    "Mohon konfirmasi ketersediaan, harga, dan jadwal pemesanan. Terima kasih.",
+  ].join("\n");
+
+  const handleProductChange = (event) => {
+    const nextId = event.target.value;
+    setProductId(nextId);
+    setSize("");
+    setTopping("");
+  };
+
   return (
     <section id="pesan" className="border-t border-[#EAD8C0] bg-[#FAF6EE] py-20 md:py-28">
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
-        <div className="grid gap-10 border border-[#EAD8C0] bg-[#FDFBF7] p-6 md:grid-cols-[1fr_auto] md:items-center md:gap-16 md:p-14">
-          <Reveal>
-            <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#9A6B2F] md:text-[10px]">Cara Pesan</p>
-            <h2 className="font-display mt-4 max-w-[520px] text-[clamp(1.9rem,1.3rem_+_2.2vw,3rem)] leading-[1.1] text-[#3E2723]">
-              Pesan langsung, dibalas langsung.
-            </h2>
+        <Reveal className="mx-auto max-w-[680px] text-center">
+          <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#9A6B2F] md:text-[10px]">Cara Pesan</p>
+          <h2 className="font-display mt-4 text-[clamp(1.9rem,1.3rem_+_2.2vw,3rem)] leading-[1.1] text-[#3E2723]">
+            Pilih favoritmu, pesan dengan mudah.
+          </h2>
+          <p className="mt-4 text-[13px] leading-relaxed text-[#3E2723]/70">
+            Isi pilihan di bawah. Rangkuman pesanan akan disiapkan otomatis dan dikirim melalui WhatsApp RAFLINE BAKERY.
+          </p>
+        </Reveal>
 
-            <ol className="mt-8 grid gap-6 sm:grid-cols-3 md:gap-8">
-              {STEPS.map((step) => (
-                <li key={step.no}>
-                  <span className="font-display text-[13px] tracking-[0.2em] text-[#C5A059]">{step.no}</span>
-                  <h3 className="mt-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#3E2723]">{step.title}</h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-[#3E2723]/70">{step.copy}</p>
-                </li>
-              ))}
-            </ol>
+        <div className="mx-auto mt-10 grid max-w-[980px] gap-8 md:mt-14 md:grid-cols-[1.2fr_0.8fr]">
+          <Reveal>
+            <div className="border border-[#EAD8C0] bg-[#FDFBF7] p-6 md:p-9">
+              <div className="mb-7 flex items-center gap-3">
+                <ShoppingBag className="h-5 w-5 text-[#9A6B2F]" />
+                <h3 className="font-display text-[25px] text-[#3E2723]">Detail Pesanan</h3>
+              </div>
+
+              <div className="grid gap-5">
+                <label className="block">
+                  <span className={labelClass}>Pilih produk</span>
+                  <select value={productId} onChange={handleProductChange} className={fieldClass}>
+                    <option value="">Pilih produk</option>
+                    {PRODUCTS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                  </select>
+                </label>
+
+                {product && (
+                  <>
+                    <label className="block">
+                      <span className={labelClass}>{isRoll ? "Pilihan penyajian" : "Ukuran brownies"}</span>
+                      <select value={size} onChange={(event) => setSize(event.target.value)} className={fieldClass}>
+                        <option value="">Pilih {isRoll ? "penyajian" : "ukuran"}</option>
+                        {(isRoll
+                          ? [{ value: "Whole Roll", label: "Whole Roll" }, { value: "Sliced Roll – 10 Pieces", label: "Sliced Roll – 10 Pieces" }]
+                          : [{ value: "Regular – 10 × 20 cm", label: "Regular – 10 × 20 cm" }, { value: "Large – 20 × 20 cm", label: "Large – 20 × 20 cm" }]
+                        ).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                      </select>
+                    </label>
+
+                    {isRoll && (
+                      <label className="block">
+                        <span className={labelClass}>Pilihan topping</span>
+                        <select value={topping} onChange={(event) => setTopping(event.target.value)} className={fieldClass}>
+                          <option value="">Pilih topping</option>
+                          {toppingOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                        </select>
+                      </label>
+                    )}
+                  </>
+                )}
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <label className="block">
+                    <span className={labelClass}>Jumlah</span>
+                    <input type="number" min="1" step="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} className={fieldClass} />
+                  </label>
+                  <label className="block">
+                    <span className={labelClass}>Nama pemesan</span>
+                    <input type="text" value={customerName} onChange={(event) => setCustomerName(event.target.value)} placeholder="Nama Anda" className={fieldClass} />
+                  </label>
+                </div>
+
+                <label className="block">
+                  <span className={labelClass}>Catatan tambahan (opsional)</span>
+                  <textarea rows="3" value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Contoh: pertanyaan jadwal atau detail pesanan lainnya" className={fieldClass} />
+                </label>
+
+                <button
+                  type="button"
+                  disabled={!ready}
+                  onClick={() => window.open(waLink(message), "_blank", "noopener,noreferrer")}
+                  className="mt-1 inline-flex w-full items-center justify-center gap-2.5 border border-[#3E2723] bg-[#C5A059] px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2A1B18] transition hover:bg-[#3E2723] hover:text-[#FDFBF7] disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Pesan via WhatsApp
+                </button>
+                <p className="text-center text-[10px] leading-relaxed text-[#3E2723]/55">
+                  Harga dan ketersediaan akan dikonfirmasi oleh tim RAFLINE sebelum pesanan diproses.
+                </p>
+              </div>
+            </div>
           </Reveal>
 
-          <Reveal delay={140} className="md:text-right">
-            <a
-              href={waLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 border border-[#3E2723] bg-[#C5A059] px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2A1B18] transition-colors duration-300 hover:bg-[#3E2723] hover:text-[#FDFBF7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3E2723]"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Chat WhatsApp
-            </a>
-            <p className="mt-4 text-[11px] tracking-[0.12em] text-[#3E2723]/60">+62 815-1747-3724</p>
-            <p className="mt-1 max-w-[240px] text-[11px] leading-relaxed text-[#3E2723]/50 md:ml-auto">
-              Ketersediaan dan harga dikonfirmasi langsung oleh {BRAND.name}.
-            </p>
+          <Reveal delay={120}>
+            <div className="border border-[#EAD8C0] bg-[#FDFBF7] p-6 md:p-8">
+              <h3 className="font-display text-[25px] text-[#3E2723]">Langkah berikutnya</h3>
+              <ol className="mt-7 grid gap-6">
+                {[
+                  ["01", "Pilih produk", "Tentukan varian, ukuran atau penyajian, topping, dan jumlah."],
+                  ["02", "Kirim pesanan", "Rangkuman pilihan akan terbuka otomatis di WhatsApp."],
+                  ["03", "Konfirmasi", "Kami akan mengonfirmasi harga, ketersediaan, dan jadwal."],
+                ].map(([number, title, copy]) => (
+                  <li key={number} className="flex gap-4">
+                    <span className="font-display text-[15px] tracking-[0.16em] text-[#C5A059]">{number}</span>
+                    <div>
+                      <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3E2723]">{title}</h4>
+                      <p className="mt-2 text-[12.5px] leading-relaxed text-[#3E2723]/65">{copy}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-8 border-t border-[#EAD8C0] pt-6">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B4A3F]">WhatsApp pemesanan</p>
+                <p className="mt-2 text-[13px] text-[#3E2723]">+62 815-1747-3724</p>
+                <p className="mt-2 text-[11px] leading-relaxed text-[#3E2723]/55">
+                  Pesanan belum otomatis dibayar atau dikonfirmasi sampai tim RAFLINE membalas pesan Anda.
+                </p>
+              </div>
+            </div>
           </Reveal>
         </div>
       </div>
