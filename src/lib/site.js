@@ -24,34 +24,44 @@ export const IMAGES = {
 
 export const PRODUCTS = [
   {
-    id: "choco-crunch",
-    name: "Choco Crunch Roll Cake",
-    kicker: "Best favorite",
+    id: "crunchy-choco-roll",
+    name: "Crunchy Choco Roll",
+    kicker: "Chocolate Favorite",
     description:
-      "Sponge cake lembut digulung bersama krim cokelat pekat, lalu ditaburi crunch renyah yang memberi kontras di setiap gigitan.",
-    notes: ["Cokelat pekat", "Krim lembut", "Crunch renyah"],
+      "Roll cake lembut dengan isian cokelat crunchy. Tersedia dengan topping cokelat standar atau tanpa topping.",
+    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong", "Window box 22 × 11 × 8 cm"],
     image: IMAGES.chocoRoll,
-    imageAlt: "Choco Crunch Roll Cake dengan lapisan krim cokelat dan taburan crunch",
+    imageAlt: "Crunchy Choco Roll dengan topping cokelat",
   },
   {
-    id: "cheese-butter-cream",
-    name: "Cheese Butter Cream Roll Cake",
-    kicker: "Lembut & gurih",
+    id: "cheese-buttercream-roll",
+    name: "Cheese Buttercream Roll",
+    kicker: "Soft & Savory",
     description:
-      "Roll cake dengan butter cream gurih dan keju creamy yang lumer, seimbang antara manis dan gurih dengan tekstur super lembut.",
-    notes: ["Butter cream", "Keju creamy", "Tekstur lembut"],
+      "Roll cake dengan isian Hollmann Butter Cream Ready-to-Use rasa vanilla dan taburan keju parut. Tersedia dengan topping keju standar atau tanpa topping.",
+    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong", "Window box 22 × 11 × 8 cm"],
     image: IMAGES.cheeseRoll,
-    imageAlt: "Cheese Butter Cream Roll Cake dengan taburan keju di atasnya",
+    imageAlt: "Cheese Buttercream Roll dengan taburan keju parut",
   },
   {
-    id: "fudgy-brownies",
-    name: "Fudgy Brownies",
-    kicker: "Padat & lembab",
+    id: "choco-cheese-roll",
+    name: "Choco Cheese Roll",
+    kicker: "Chocolate & Cheese",
     description:
-      "Brownies dengan tekstur fudgy yang padat, rasa cokelat pekat, dan lapisan tipis renyah di permukaan yang khas.",
-    notes: ["Fudgy", "Dark cocoa", "Crust tipis"],
+      "Roll cake dengan kombinasi isian cokelat dan keju, dilengkapi topping cokelat dan keju atau pilihan tanpa topping.",
+    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong", "Window box 22 × 11 × 8 cm"],
+    image: IMAGES.heroCheese,
+    imageAlt: "Choco Cheese Roll dengan topping cokelat dan keju",
+  },
+  {
+    id: "choco-chip-brownies",
+    name: "Choco Chip Brownies",
+    kicker: "Fudgy & Chocolatey",
+    description:
+      "Brownies cokelat chip dengan tekstur fudgy, dijual dalam bentuk utuh dan tidak dipotong.",
+    notes: ["10 × 20 cm · box 10 × 20 × 5 cm", "20 × 20 cm · box 20 × 20 × 5 cm", "Window box"],
     image: IMAGES.brownies,
-    imageAlt: "Fudgy Brownies potongan persegi dengan permukaan retak khas",
+    imageAlt: "Choco Chip Brownies utuh dengan chocolate chips",
   },
 ];
 
