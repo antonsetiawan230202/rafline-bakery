@@ -27,7 +27,7 @@ export default function OrderCta() {
     { value: "none", label: "Tanpa topping" },
   ] : [], [product, productId]);
 
-  const ready = Boolean(product && size && topping && Number(quantity) > 0 && customerName.trim());
+  const ready = Boolean(product && size && (!isRoll || topping) && Number(quantity) > 0 && customerName.trim());
   const message = [
     "Halo RAFLINE BAKERY, saya ingin memesan:",
     "",
