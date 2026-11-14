@@ -16,7 +16,7 @@ export default function Products() {
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-[560px]">
-            <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#9A6B2F] md:text-[10px]">Katalog</p>
+            <p className="font-medium uppercase tracking-[0.34em] text-[#9A6B2F] text-lg md:text-lg">Katalog</p>
             <h2 className="font-display mt-4 text-[clamp(2rem,1.4rem_+_2.4vw,3.25rem)] leading-[1.08] text-[#3E2723]">Siap dikirim
 
             </h2>
