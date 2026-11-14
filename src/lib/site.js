@@ -24,44 +24,43 @@ export const IMAGES = {
 
 export const PRODUCTS = [
   {
-    id: "crunchy-choco-roll",
-    name: "Crunchy Choco Roll",
+    id: "choco-crunchy-roll",
+    type: "roll",
+    name: "Choco Crunchy Roll Cake",
     kicker: "Chocolate Favorite",
     description:
-      "Roll cake lembut dengan isian cokelat crunchy. Tersedia dengan topping cokelat standar atau tanpa topping.",
-    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong"],
-    image: IMAGES.chocoRoll,
-    imageAlt: "Crunchy Choco Roll dengan topping cokelat",
+      "Roll cake cokelat lembut dengan isian crunchy, tersedia dengan topping cokelat sesuai filling atau tanpa topping.",
+    options: ["Tanpa topping", "Dengan topping", "Roll utuh", "Dipotong 10 pcs"],
+    photos: [
+      { slot: "choco-tanpa-topping", caption: "Tanpa topping" },
+      { slot: "choco-dengan-topping", caption: "Dengan topping" },
+    ],
   },
   {
-    id: "cheese-buttercream-roll",
-    name: "Cheese Buttercream Roll",
+    id: "cheese-roll",
+    type: "roll",
+    name: "Cheese Roll Cake",
     kicker: "Soft & Savory",
     description:
-      "Roll cake dengan isian Hollmann Butter Cream Ready-to-Use rasa vanilla dan taburan keju parut. Tersedia dengan topping keju standar atau tanpa topping.",
-    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong"],
-    image: IMAGES.cheeseRoll,
-    imageAlt: "Cheese Buttercream Roll dengan taburan keju parut",
+      "Roll cake dengan isian butter cream lembut dan taburan keju, tersedia dengan topping keju sesuai filling atau tanpa topping.",
+    options: ["Tanpa topping", "Dengan topping", "Roll utuh", "Dipotong 10 pcs"],
+    photos: [
+      { slot: "cheese-tanpa-topping", caption: "Tanpa topping" },
+      { slot: "cheese-dengan-topping", caption: "Dengan topping" },
+    ],
   },
   {
-    id: "choco-cheese-roll",
-    name: "Choco Cheese Roll",
-    kicker: "Chocolate & Cheese",
-    description:
-      "Roll cake dengan kombinasi isian cokelat dan keju, dilengkapi topping cokelat dan keju atau pilihan tanpa topping.",
-    notes: ["20 × 7 × 7 cm", "Utuh / 10 potong"],
-    image: IMAGES.heroCheese,
-    imageAlt: "Choco Cheese Roll dengan topping cokelat dan keju",
-  },
-  {
-    id: "choco-chip-brownies",
-    name: "Choco Chip Brownies",
+    id: "brownies",
+    type: "brownies",
+    name: "Brownies",
     kicker: "Fudgy & Chocolatey",
     description:
-      "Brownies cokelat chip dengan tekstur fudgy, dijual dalam bentuk utuh dan tidak dipotong.",
-    notes: ["10 × 20 cm", "20 × 20 cm"],
-    image: IMAGES.brownies,
-    imageAlt: "Choco Chip Brownies utuh dengan chocolate chips",
+      "Brownies cokelat dengan tekstur fudgy, dipanggang utuh dan tidak dipotong, tersedia dalam dua ukuran.",
+    options: ["10 × 20 cm", "20 × 20 cm"],
+    photos: [
+      { slot: "brownies-10x20", caption: "10 × 20 cm" },
+      { slot: "brownies-20x20", caption: "20 × 20 cm" },
+    ],
   },
 ];
 

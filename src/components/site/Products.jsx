@@ -1,9 +1,16 @@
 import { MessageCircle } from "lucide-react";
-import ProductCard from "@/components/site/ProductCard";
+import RollCard from "@/components/site/RollCard";
+import SlicedRoll from "@/components/site/SlicedRoll";
+import BrowniesCard from "@/components/site/BrowniesCard";
 import Reveal from "@/components/site/Reveal";
+import useProductPhotos from "@/hooks/useProductPhotos";
 import { PRODUCTS, waLink } from "@/lib/site";
 
 export default function Products() {
+  const photos = useProductPhotos();
+  const rolls = PRODUCTS.filter((item) => item.type === "roll");
+  const brownies = PRODUCTS.find((item) => item.type === "brownies");
+
   return (
     <section id="produk" className="border-t border-[#EAD8C0] bg-[#FDFBF7] py-20 md:py-28">
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
@@ -16,7 +23,7 @@ export default function Products() {
           </Reveal>
           <Reveal delay={120} className="max-w-[380px]">
             <p className="text-[13.5px] leading-relaxed text-[#3E2723]/70">
-              Pilihan Roll Cake dan Choco Chip Brownies, dibuat dengan perhatian pada rasa, tekstur, dan detail.
+              Dua roll cake dan brownies, dibuat dengan perhatian pada rasa, tekstur, dan detail.
             </p>
             <a
               href={waLink("Halo RAFLINE BAKERY, saya ingin bertanya ketersediaan produk hari ini.")}
@@ -30,13 +37,21 @@ export default function Products() {
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-3 md:gap-7">
-          {PRODUCTS.map((product, index) => (
+        <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 md:gap-7">
+          {rolls.map((product, index) => (
             <Reveal key={product.id} delay={index * 110} className="h-full">
-              <ProductCard product={product} />
+              <RollCard product={product} photos={photos} />
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-6 md:mt-7">
+          <SlicedRoll photos={photos} />
+        </Reveal>
+
+        <Reveal className="mt-6 md:mt-7">
+          <BrowniesCard product={brownies} photos={photos} />
+        </Reveal>
       </div>
     </section>
   );

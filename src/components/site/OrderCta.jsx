@@ -4,9 +4,8 @@ import Reveal from "@/components/site/Reveal";
 import { PRODUCTS, waLink } from "@/lib/site";
 
 const TOPPINGS = {
-  "crunchy-choco-roll": "Topping cokelat",
-  "cheese-buttercream-roll": "Topping keju",
-  "choco-cheese-roll": "Topping cokelat + keju",
+  "choco-crunchy-roll": "Topping cokelat",
+  "cheese-roll": "Topping keju",
 };
 
 const fieldClass = "mt-2 w-full border border-[#EAD8C0] bg-white px-4 py-3 text-[13px] text-[#3E2723] outline-none transition focus:border-[#C5A059]";
@@ -21,9 +20,9 @@ export default function OrderCta() {
   const [notes, setNotes] = useState("");
 
   const product = PRODUCTS.find((item) => item.id === productId);
-  const isRoll = productId.endsWith("-roll");
+  const isRoll = product?.type === "roll";
   const toppingOptions = useMemo(() => product ? [
-    { value: "standard", label: TOPPINGS[productId] },
+    { value: "filling", label: `${TOPPINGS[productId]} (sesuai filling)` },
     { value: "none", label: "Tanpa topping" },
   ] : [], [product, productId]);
 
@@ -34,7 +33,7 @@ export default function OrderCta() {
     `Nama: ${customerName.trim()}`,
     `Produk: ${product?.name || "-"}`,
     `${isRoll ? "Pilihan penyajian" : "Ukuran"}: ${size || "-"}`,
-    ...(isRoll ? [`Topping: ${topping === "none" ? "Tanpa topping" : TOPPINGS[productId]}`] : []),
+    ...(isRoll ? [`Topping: ${topping === "none" ? "Tanpa topping" : `${TOPPINGS[productId]} (sesuai filling)`}`] : []),
     `Jumlah: ${quantity}`,
     ...(notes.trim() ? [`Catatan: ${notes.trim()}`] : []),
     "",
@@ -85,8 +84,8 @@ export default function OrderCta() {
                       <select value={size} onChange={(event) => setSize(event.target.value)} className={fieldClass}>
                         <option value="">Pilih {isRoll ? "penyajian" : "ukuran"}</option>
                         {(isRoll
-                          ? [{ value: "Whole Roll", label: "Whole Roll" }, { value: "Sliced Roll – 10 Pieces", label: "Sliced Roll – 10 Pieces" }]
-                          : [{ value: "Regular – 10 × 20 cm", label: "Regular – 10 × 20 cm" }, { value: "Large – 20 × 20 cm", label: "Large – 20 × 20 cm" }]
+                          ? [{ value: "Roll utuh", label: "Roll utuh" }, { value: "Dipotong 10 pcs", label: "Dipotong 10 pcs" }]
+                          : [{ value: "10 × 20 cm", label: "10 × 20 cm" }, { value: "20 × 20 cm", label: "20 × 20 cm" }]
                         ).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                       </select>
                     </label>
