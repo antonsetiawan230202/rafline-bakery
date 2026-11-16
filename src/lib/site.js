@@ -13,6 +13,9 @@ export const SLICING_FEE = 5000;
 
 export const formatRupiah = (value) => `Rp ${Number(value || 0).toLocaleString("id-ID")}`;
 
+export const formatTanggal = (date) =>
+  date ? date.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : "";
+
 export const IMAGES = {
   logo: "https://media.base44.com/images/public/6af31c32bc61160418bb31ad/934130c71_Logo_bulat.jpg",
   heroChoco: "https://media.base44.com/images/public/6af31c32bc61160418bb31ad/883bc26fd_generated_fc5fdbd0.png",
@@ -65,7 +68,7 @@ export const PRODUCTS = [
     name: "Brownies",
     kicker: "Fudgy & Chocolatey",
     description:
-      "Brownies cokelat dengan tekstur fudgy, dipanggang utuh dan tidak dipotong, tersedia dalam dua ukuran.",
+      "Brownies cokelat dengan tekstur fudgy dengan topping choco chips. Brownies tersedia dalam 2 ukuran.",
     variants: [
       { id: "10x20", label: "Ukuran 10 × 20 cm", price: 80000 },
       { id: "20x20", label: "Ukuran 20 × 20 cm", price: 150000 },

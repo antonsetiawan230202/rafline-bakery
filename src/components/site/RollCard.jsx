@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import PhotoFrame from "@/components/site/PhotoFrame";
-import { formatRupiah, SLICING_FEE } from "@/lib/site";
+import { formatRupiah } from "@/lib/site";
 
 export default function RollCard({ product, photos }) {
   return (
@@ -30,9 +30,6 @@ export default function RollCard({ product, photos }) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[10.5px] leading-relaxed text-[#3E2723]/60">
-          +{formatRupiah(SLICING_FEE)} untuk dipotong 10 pcs dan dikemas individual.
-        </p>
 
         <a
           href="#pesan"
