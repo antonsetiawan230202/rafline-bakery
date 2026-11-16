@@ -22,9 +22,9 @@ export default function Navbar() {
         scrolled ? "border-b border-[#EAD8C0] bg-[#FDFBF7]/95 backdrop-blur-md" : "border-b border-transparent bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-20 w-full max-w-[1280px] items-center justify-between px-5 md:px-8">
+      <div className="mx-auto flex h-24 w-full max-w-[1280px] items-center justify-between px-5 md:h-28 md:px-8">
         <a href="#top" className="group flex items-center gap-3 md:gap-4">
-          <span className="block h-16 w-16 shrink-0 overflow-hidden rounded-full md:h-20 md:w-20">
+          <span className="block h-20 w-20 shrink-0 overflow-hidden rounded-full md:h-[104px] md:w-[104px]">
             <Image
               src={IMAGES.logo}
               alt="Logo RAFLINE BAKERY"
@@ -32,9 +32,8 @@ export default function Navbar() {
               fittingType="fill"
             />
           </span>
-          <span className="flex flex-col leading-[0.9]">
-            <span className="font-['Great_Vibes'] text-[2.35rem] text-[#3E2723] md:text-[2.85rem]">Rafline</span>
-            <span className="font-['Great_Vibes'] -mt-1 text-[1.45rem] text-[#9A6B2F] md:text-[1.7rem]">Bakery</span>
+          <span className="font-display whitespace-nowrap text-[15px] uppercase leading-none tracking-[0.14em] text-[#3E2723] md:text-[22px] md:tracking-[0.18em]">
+            RAFLINE <span className="text-[#9A6B2F]">BAKERY</span>
           </span>
         </a>
 

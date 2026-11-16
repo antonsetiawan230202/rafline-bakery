@@ -8,17 +8,16 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-12">
           <div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               <Image
                 src={IMAGES.logo}
                 alt="Logo RAFLINE BAKERY"
-                className="h-14 w-14 rounded-full"
+                className="h-20 w-20 shrink-0 rounded-full"
                 fittingType="fill"
               />
-              <div className="flex flex-col leading-none">
-                <span className="font-display text-xl tracking-[0.24em] text-[#FDFBF7]">RAFLINE</span>
-                <span className="mt-1 text-[8px] font-medium uppercase tracking-[0.42em] text-[#C5A059]">Bakery</span>
-              </div>
+              <span className="font-display whitespace-nowrap text-[17px] uppercase leading-none tracking-[0.16em] text-[#FDFBF7] md:text-[20px]">
+                RAFLINE <span className="text-[#C5A059]">BAKERY</span>
+              </span>
             </div>
             <p className="mt-4 max-w-[300px] text-[13px] leading-relaxed text-[#FDFBF7]/60">
               Roll cake dan fudgy brownies dengan bahan pilihan, untuk meja makan keluarga maupun hadiah istimewa.

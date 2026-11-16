@@ -25,7 +25,7 @@ const photos = [
 
 export default function Hero() {
   return (
-    <section id="top" aria-label="Perkenalan RAFLINE BAKERY" className="relative overflow-hidden bg-[#FDFBF7] pt-20">
+    <section id="top" aria-label="Perkenalan RAFLINE BAKERY" className="relative overflow-hidden bg-[#FDFBF7] pt-24 md:pt-28">
       <style>{`
         @keyframes rk-rise { from { opacity: 0; transform: translateY(1.4rem); } to { opacity: 1; transform: translateY(0); } }
         @keyframes rk-rise-photo { from { opacity: 0; transform: translateY(2.5rem); } to { opacity: 1; transform: translateY(0); } }
