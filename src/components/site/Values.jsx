@@ -21,11 +21,10 @@ const VALUES = [
 
 export default function Values() {
   return (
-    <section className="bg-[#FDFBF7] pb-20 md:pb-28">
+    <section id="top" className="bg-[#FDFBF7] pb-20 pt-32 md:pb-28 md:pt-40">
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
         <div className="mb-10 text-center md:mb-12">
-          <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#9A6B2F] md:text-[10px]">Our Philosophy</p>
-          <h2 className="font-display mt-3 text-[clamp(1.8rem,1.3rem_+_2vw,2.6rem)] text-[#3E2723]">Little Bakes, Lovely Moments</h2>
+          <h2 className="font-display text-[clamp(2.1rem,1.4rem_+_2.6vw,3.2rem)] leading-[1.1] text-[#3E2723]">Little Bakes, Lovely Moments</h2>
         </div>
         <div className="grid gap-10 border-t border-[#EAD8C0] pt-12 md:grid-cols-3 md:gap-12 md:pt-14">
           {VALUES.map((item, index) => {

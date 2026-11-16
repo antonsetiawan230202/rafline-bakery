@@ -1,5 +1,4 @@
 import Navbar from "@/components/site/Navbar";
-import Hero from "@/components/site/Hero";
 import Products from "@/components/site/Products";
 import Signature from "@/components/site/Signature";
 import Values from "@/components/site/Values";
@@ -12,7 +11,6 @@ export default function Home() {
     <div className="min-h-screen bg-[#FDFBF7]">
       <Navbar />
       <main>
-        <Hero />
         <Values />
         <Signature />
         <Products />
