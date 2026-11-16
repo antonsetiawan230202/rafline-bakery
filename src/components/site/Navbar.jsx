@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Menu, X, MessageCircle } from "lucide-react";
-import { IMAGES, NAV_LINKS, waLink } from "@/lib/site";
+import { Menu, X } from "lucide-react";
+import { IMAGES, NAV_LINKS } from "@/lib/site";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
@@ -50,15 +50,6 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={waLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 border border-[#3E2723] bg-[#C5A059] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2A1B18] transition-colors hover:bg-[#3E2723] hover:text-[#FDFBF7] sm:inline-flex"
-          >
-            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            Pesan
-          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -84,17 +75,6 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a
-              href={waLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="mt-4 inline-flex items-center justify-center gap-2 border border-[#3E2723] bg-[#C5A059] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2A1B18]"
-            >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              Pesan via WhatsApp
-            </a>
-
           </nav>
         </div>
       )}
