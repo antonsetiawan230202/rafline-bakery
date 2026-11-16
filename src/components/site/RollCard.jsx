@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import PhotoFrame from "@/components/site/PhotoFrame";
+import { formatRupiah, SLICING_FEE } from "@/lib/site";
 
 export default function RollCard({ product, photos }) {
   return (
@@ -21,14 +22,17 @@ export default function RollCard({ product, photos }) {
         <h3 className="font-display mt-3 text-[26px] leading-tight text-[#3E2723] md:text-[30px]">{product.name}</h3>
         <p className="mt-3 text-[13.5px] leading-relaxed text-[#3E2723]/70">{product.description}</p>
 
-        <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2">
-          {product.options.map((option) => (
-            <li key={option} className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#6B4A3F]">
-              <span className="h-1 w-1 rotate-45 bg-[#C5A059]" aria-hidden="true" />
-              {option}
+        <ul className="mt-5 divide-y divide-[#EAD8C0] border-y border-[#EAD8C0]">
+          {product.variants.map((variant) => (
+            <li key={variant.id} className="flex items-baseline justify-between gap-4 py-2.5">
+              <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#6B4A3F]">{variant.label}</span>
+              <span className="text-[12.5px] font-semibold text-[#3E2723]">{formatRupiah(variant.price)}</span>
             </li>
           ))}
         </ul>
+        <p className="mt-3 text-[10.5px] leading-relaxed text-[#3E2723]/60">
+          +{formatRupiah(SLICING_FEE)} untuk dipotong 10 pcs dan dikemas individual.
+        </p>
 
         <a
           href="#pesan"

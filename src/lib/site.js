@@ -9,6 +9,10 @@ export const BRAND = {
 export const waLink = (message = "Halo RAFLINE BAKERY, saya ingin bertanya dan memesan produknya.") =>
   `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
+export const SLICING_FEE = 5000;
+
+export const formatRupiah = (value) => `Rp ${Number(value || 0).toLocaleString("id-ID")}`;
+
 export const IMAGES = {
   logo: "https://media.base44.com/images/public/6af31c32bc61160418bb31ad/934130c71_Logo_bulat.jpg",
   heroChoco: "https://media.base44.com/images/public/6af31c32bc61160418bb31ad/883bc26fd_generated_fc5fdbd0.png",
@@ -30,7 +34,10 @@ export const PRODUCTS = [
     kicker: "Chocolate Favorite",
     description:
       "Roll cake cokelat lembut dengan isian crunchy, tersedia dengan topping cokelat sesuai filling atau tanpa topping.",
-    options: ["Tanpa topping", "Dengan topping", "Roll utuh", "Dipotong 10 pcs"],
+    variants: [
+      { id: "tanpa-topping", label: "Tanpa topping", price: 100000 },
+      { id: "dengan-topping", label: "Dengan topping", price: 125000 },
+    ],
     photos: [
       { slot: "choco-tanpa-topping", caption: "Tanpa topping" },
       { slot: "choco-dengan-topping", caption: "Dengan topping" },
@@ -43,7 +50,10 @@ export const PRODUCTS = [
     kicker: "Soft & Savory",
     description:
       "Roll cake dengan isian butter cream lembut dan taburan keju, tersedia dengan topping keju sesuai filling atau tanpa topping.",
-    options: ["Tanpa topping", "Dengan topping", "Roll utuh", "Dipotong 10 pcs"],
+    variants: [
+      { id: "tanpa-topping", label: "Tanpa topping", price: 110000 },
+      { id: "dengan-topping", label: "Dengan topping", price: 135000 },
+    ],
     photos: [
       { slot: "cheese-tanpa-topping", caption: "Tanpa topping" },
       { slot: "cheese-dengan-topping", caption: "Dengan topping" },
@@ -56,7 +66,10 @@ export const PRODUCTS = [
     kicker: "Fudgy & Chocolatey",
     description:
       "Brownies cokelat dengan tekstur fudgy, dipanggang utuh dan tidak dipotong, tersedia dalam dua ukuran.",
-    options: ["10 × 20 cm", "20 × 20 cm"],
+    variants: [
+      { id: "10x20", label: "Ukuran 10 × 20 cm", price: 80000 },
+      { id: "20x20", label: "Ukuran 20 × 20 cm", price: 150000 },
+    ],
     photos: [
       { slot: "brownies-10x20", caption: "10 × 20 cm" },
       { slot: "brownies-20x20", caption: "20 × 20 cm" },

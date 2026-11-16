@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import PhotoFrame from "@/components/site/PhotoFrame";
+import { formatRupiah } from "@/lib/site";
 
 export default function BrowniesCard({ product, photos }) {
   if (!product) return null;
@@ -24,11 +25,11 @@ export default function BrowniesCard({ product, photos }) {
           <span className="text-[9px] font-medium uppercase tracking-[0.24em] text-[#9A6B2F]">{product.kicker}</span>
           <h3 className="font-display mt-3 text-[26px] leading-tight text-[#3E2723] md:text-[30px]">{product.name}</h3>
           <p className="mt-3 text-[13.5px] leading-relaxed text-[#3E2723]/70">{product.description}</p>
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-            {product.options.map((option) => (
-              <li key={option} className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#6B4A3F]">
-                <span className="h-1 w-1 rotate-45 bg-[#C5A059]" aria-hidden="true" />
-                {option}
+          <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
+            {product.variants.map((variant) => (
+              <li key={variant.id} className="flex items-baseline gap-2.5">
+                <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#6B4A3F]">{variant.label}</span>
+                <span className="text-[12.5px] font-semibold text-[#3E2723]">{formatRupiah(variant.price)}</span>
               </li>
             ))}
           </ul>

@@ -1,50 +1,50 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { MessageCircle, ShoppingBag } from "lucide-react";
 import Reveal from "@/components/site/Reveal";
-import { PRODUCTS, waLink } from "@/lib/site";
-
-const TOPPINGS = {
-  "choco-crunchy-roll": "Topping cokelat",
-  "cheese-roll": "Topping keju",
-};
+import { formatRupiah, PRODUCTS, SLICING_FEE, waLink } from "@/lib/site";
 
 const fieldClass = "mt-2 w-full border border-[#EAD8C0] bg-white px-4 py-3 text-[13px] text-[#3E2723] outline-none transition focus:border-[#C5A059]";
 const labelClass = "text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B4A3F]";
 
 export default function OrderCta() {
   const [productId, setProductId] = useState("");
-  const [size, setSize] = useState("");
-  const [topping, setTopping] = useState("");
+  const [variantId, setVariantId] = useState("");
+  const [sliced, setSliced] = useState(false);
   const [quantity, setQuantity] = useState("1");
   const [customerName, setCustomerName] = useState("");
   const [notes, setNotes] = useState("");
 
   const product = PRODUCTS.find((item) => item.id === productId);
   const isRoll = product?.type === "roll";
-  const toppingOptions = useMemo(() => product ? [
-    { value: "filling", label: `${TOPPINGS[productId]} (sesuai filling)` },
-    { value: "none", label: "Tanpa topping" },
-  ] : [], [product, productId]);
+  const variant = product?.variants.find((item) => item.id === variantId);
 
-  const ready = Boolean(product && size && (!isRoll || topping) && Number(quantity) > 0 && customerName.trim());
+  const quantityNumber = Math.max(0, Math.floor(Number(quantity) || 0));
+  const slicingFee = isRoll && sliced ? SLICING_FEE : 0;
+  const unitPrice = (variant?.price || 0) + slicingFee;
+  const subtotal = unitPrice * quantityNumber;
+  const serving = isRoll ? (sliced ? "Dipotong 10 pcs & kemasan individual" : "Roll utuh") : null;
+
+  const ready = Boolean(product && variant && quantityNumber > 0 && customerName.trim());
+
   const message = [
     "Halo RAFLINE BAKERY, saya ingin memesan:",
     "",
     `Nama: ${customerName.trim()}`,
     `Produk: ${product?.name || "-"}`,
-    `${isRoll ? "Pilihan penyajian" : "Ukuran"}: ${size || "-"}`,
-    ...(isRoll ? [`Topping: ${topping === "none" ? "Tanpa topping" : `${TOPPINGS[productId]} (sesuai filling)`}`] : []),
-    `Jumlah: ${quantity}`,
+    `${isRoll ? "Varian" : "Ukuran"}: ${variant?.label || "-"}`,
+    ...(serving ? [`Penyajian: ${serving}`] : []),
+    `Jumlah: ${quantityNumber}`,
+    `Harga satuan: ${formatRupiah(unitPrice)}`,
+    `Estimasi subtotal: ${formatRupiah(subtotal)}`,
     ...(notes.trim() ? [`Catatan: ${notes.trim()}`] : []),
     "",
-    "Mohon konfirmasi ketersediaan, harga, dan jadwal pemesanan. Terima kasih.",
+    "Estimasi di atas belum termasuk ongkos kirim. Mohon konfirmasi ketersediaan, ongkos kirim, dan jadwal pemesanan. Terima kasih.",
   ].join("\n");
 
   const handleProductChange = (event) => {
-    const nextId = event.target.value;
-    setProductId(nextId);
-    setSize("");
-    setTopping("");
+    setProductId(event.target.value);
+    setVariantId("");
+    setSliced(false);
   };
 
   return (
@@ -56,7 +56,8 @@ export default function OrderCta() {
             Pilih favoritmu, pesan dengan mudah.
           </h2>
           <p className="mt-4 text-[13px] leading-relaxed text-[#3E2723]/70">
-            Isi pilihan di bawah. Rangkuman pesanan akan disiapkan otomatis dan dikirim melalui WhatsApp RAFLINE BAKERY.
+            Isi pilihan di bawah. Total harga dihitung otomatis, lalu rangkuman pesanan dikirim melalui WhatsApp
+            RAFLINE BAKERY.
           </p>
         </Reveal>
 
@@ -80,23 +81,33 @@ export default function OrderCta() {
                 {product && (
                   <>
                     <label className="block">
-                      <span className={labelClass}>{isRoll ? "Pilihan penyajian" : "Ukuran brownies"}</span>
-                      <select value={size} onChange={(event) => setSize(event.target.value)} className={fieldClass}>
-                        <option value="">Pilih {isRoll ? "penyajian" : "ukuran"}</option>
-                        {(isRoll
-                          ? [{ value: "Roll utuh", label: "Roll utuh" }, { value: "Dipotong 10 pcs", label: "Dipotong 10 pcs" }]
-                          : [{ value: "10 × 20 cm", label: "10 × 20 cm" }, { value: "20 × 20 cm", label: "20 × 20 cm" }]
-                        ).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                      <span className={labelClass}>{isRoll ? "Pilihan varian" : "Ukuran brownies"}</span>
+                      <select value={variantId} onChange={(event) => setVariantId(event.target.value)} className={fieldClass}>
+                        <option value="">Pilih {isRoll ? "varian" : "ukuran"}</option>
+                        {product.variants.map((item) => (
+                          <option key={item.id} value={item.id}>
+                            {item.label} — {formatRupiah(item.price)}
+                          </option>
+                        ))}
                       </select>
                     </label>
 
                     {isRoll && (
-                      <label className="block">
-                        <span className={labelClass}>Pilihan topping</span>
-                        <select value={topping} onChange={(event) => setTopping(event.target.value)} className={fieldClass}>
-                          <option value="">Pilih topping</option>
-                          {toppingOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-                        </select>
+                      <label className="flex cursor-pointer items-start gap-3 border border-[#EAD8C0] bg-white px-4 py-3.5">
+                        <input
+                          type="checkbox"
+                          checked={sliced}
+                          onChange={(event) => setSliced(event.target.checked)}
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-[#9A6B2F]"
+                        />
+                        <span>
+                          <span className="block text-[12px] font-semibold text-[#3E2723]">
+                            Potong jadi 10 pcs & kemasan individual
+                          </span>
+                          <span className="mt-0.5 block text-[10.5px] uppercase tracking-[0.14em] text-[#9A6B2F]">
+                            Tambahan {formatRupiah(SLICING_FEE)}
+                          </span>
+                        </span>
                       </label>
                     )}
                   </>
@@ -118,17 +129,47 @@ export default function OrderCta() {
                   <textarea rows="3" value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Contoh: pertanyaan jadwal atau detail pesanan lainnya" className={fieldClass} />
                 </label>
 
+                <div className="border border-[#EAD8C0] bg-[#FAF6EE] p-5">
+                  {variant ? (
+                    <div className="grid gap-2.5 text-[12px] text-[#3E2723]/75">
+                      <div className="flex items-baseline justify-between gap-4">
+                        <span>{product.name} — {variant.label}</span>
+                        <span className="whitespace-nowrap font-semibold text-[#3E2723]">{formatRupiah(variant.price)}</span>
+                      </div>
+                      {slicingFee > 0 && (
+                        <div className="flex items-baseline justify-between gap-4">
+                          <span>Potong 10 pcs & kemasan individual</span>
+                          <span className="whitespace-nowrap font-semibold text-[#3E2723]">+{formatRupiah(slicingFee)}</span>
+                        </div>
+                      )}
+                      <div className="flex items-baseline justify-between gap-4">
+                        <span>{formatRupiah(unitPrice)} × {quantityNumber || 0}</span>
+                        <span className="whitespace-nowrap font-semibold text-[#3E2723]">{formatRupiah(subtotal)}</span>
+                      </div>
+                      <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-[#EAD8C0] pt-3">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B4A3F]">Estimasi total</span>
+                        <span className="font-display text-[24px] leading-none text-[#3E2723]">{formatRupiah(subtotal)}</span>
+                      </div>
+                      <p className="text-[10.5px] leading-relaxed text-[#3E2723]/55">Belum termasuk ongkos kirim.</p>
+                    </div>
+                  ) : (
+                    <p className="text-[11.5px] leading-relaxed text-[#3E2723]/60">
+                      Pilih produk dan variannya untuk melihat kalkulasi harga.
+                    </p>
+                  )}
+                </div>
+
                 <button
                   type="button"
                   disabled={!ready}
                   onClick={() => window.open(waLink(message), "_blank", "noopener,noreferrer")}
-                  className="mt-1 inline-flex w-full items-center justify-center gap-2.5 border border-[#3E2723] bg-[#C5A059] px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2A1B18] transition hover:bg-[#3E2723] hover:text-[#FDFBF7] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex w-full items-center justify-center gap-2.5 border border-[#3E2723] bg-[#C5A059] px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2A1B18] transition hover:bg-[#3E2723] hover:text-[#FDFBF7] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Pesan via WhatsApp
                 </button>
                 <p className="text-center text-[10px] leading-relaxed text-[#3E2723]/55">
-                  Harga dan ketersediaan akan dikonfirmasi oleh tim RAFLINE sebelum pesanan diproses.
+                  Harga belum termasuk ongkos kirim. Ketersediaan dan jadwal dikonfirmasi oleh tim RAFLINE.
                 </p>
               </div>
             </div>
@@ -139,9 +180,9 @@ export default function OrderCta() {
               <h3 className="font-display text-[25px] text-[#3E2723]">Langkah berikutnya</h3>
               <ol className="mt-7 grid gap-6">
                 {[
-                  ["01", "Pilih produk", "Tentukan varian, ukuran atau penyajian, topping, dan jumlah."],
-                  ["02", "Kirim pesanan", "Rangkuman pilihan akan terbuka otomatis di WhatsApp."],
-                  ["03", "Konfirmasi", "Kami akan mengonfirmasi harga, ketersediaan, dan jadwal."],
+                  ["01", "Pilih produk", "Tentukan varian, ukuran, penyajian, dan jumlah."],
+                  ["02", "Cek estimasi", "Total harga dihitung otomatis, belum termasuk ongkos kirim."],
+                  ["03", "Konfirmasi", "Kami akan mengonfirmasi ketersediaan, ongkos kirim, dan jadwal."],
                 ].map(([number, title, copy]) => (
                   <li key={number} className="flex gap-4">
                     <span className="font-display text-[15px] tracking-[0.16em] text-[#C5A059]">{number}</span>

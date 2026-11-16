@@ -20,6 +20,10 @@ export default function SlicedRoll({ photos }) {
           Setiap roll cake bisa dipesan dalam bentuk utuh maupun sudah dipotong, sehingga lebih mudah disajikan saat
           dikirim sebagai hadiah atau untuk dinikmati bersama.
         </p>
+        <p className="mt-5 inline-flex items-baseline gap-2 border-t border-[#EAD8C0] pt-4 text-[11px] uppercase tracking-[0.16em] text-[#6B4A3F]">
+          Potong 10 pcs & kemasan individual
+          <span className="text-[13px] font-semibold normal-case tracking-normal text-[#3E2723]">+Rp 5.000</span>
+        </p>
       </div>
     </div>
   );
